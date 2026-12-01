@@ -26,7 +26,8 @@ default_data = {
 }
 
 print("""aysPy
-type 'help' for available commands.""")
+type 'help' for available commands.
+press enter after every command you type""")
 amount_of_times_said = 0
 
 def merge(default_data, metadata):
@@ -126,7 +127,8 @@ def main():
     app_dir = p.join(f"apps", comd2)
 
     if fol.exists(app_dir):
-      app = importlib.import_module(f"apps.{comd2}.main")
+      if fi.exists(p.join("apps", comd2, "main.py")):
+        app = importlib.import_module(f"apps.{comd2}.main")
 
       metadata_file = p.join(app_dir, "metadata")
       metadata = {}
