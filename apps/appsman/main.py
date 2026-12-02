@@ -71,13 +71,13 @@ def loop():
     elif comd_name == "info":
 
         if len(comds) == 1:
-            print("usage: about [app_name]")
+            print("usage: info [app_name]")
         else:
             app_name = comds[1]
             app_location = p.join("apps", app_name)
             file_location = p.join(app_location, "about")
             if fi.exists(file_location):
-                fi.read(file_location)
+                print(fi.read(file_location))
             elif not fol.exists(app_location):
                 t.error("app not found")
             elif not fi.exists(file_location):

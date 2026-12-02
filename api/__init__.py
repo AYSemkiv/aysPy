@@ -1,1 +1,1 @@
-from . import File, Folder, Path, Terminal, Manipulate
+from . import File, Folder, Path, Terminal
