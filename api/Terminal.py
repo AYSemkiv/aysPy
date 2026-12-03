@@ -7,6 +7,22 @@ def clear():
     else:
         os.system("clear")
 
+def color(R="0", G="0", B="0", force=False):
+
+    text = f"\033[38;2;{R};{G};{B}m"
+    if force:
+        return text
+    else:
+        print(text, end="")
+
+def clear_color(force=False):
+
+    text = "\033[0m"
+    if force:
+        return text
+    else:
+        print(text, end="")
+
 def write(text):
 
     print(text)
@@ -27,11 +43,15 @@ def confirm(text):
 
 def error(text):
 
-    print(f"error: {text}")
+    print(f"{color(R="128", force=True)}error: {text}{clear_color(force=True)}")
 
 def warning(text):
 
-    print(f"warning: {text}")
+    print(f"{color(R="128",G="128", force=True)}warning: {text}{clear_color(force=True)}")
+
+def success(text):
+
+    print(f"{color(G="128", force=True)}success: {text}{clear_color(force=True)}")
 
 def split(text):
     args = []
@@ -77,11 +97,3 @@ def make_table(definitions, title=None, separator=""):
             text = f"{text}{comd}{separator} {defn}\n"
 
     return text
-
-def color(R="0", G="0", B="0"):
-
-    print(f"\033[38;2;{R};{G};{B}m", end="")
-
-def clear_color():
-
-    print("\033[0m", end="")

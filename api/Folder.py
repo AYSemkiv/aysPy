@@ -1,6 +1,6 @@
 import os, shutil
 from tkinter import filedialog
-from . import Path, Terminal as t
+from . import Path, Terminal as t, File
 
 
 commands_folpicker_tmp = {
@@ -31,7 +31,7 @@ def list_items(path, fil_fol=None):
 
     if fol == True:
         for i, item in reversed(list(enumerate(folders))):
-            if os.path.isfile(Path.convert(item)):
+            if File.exists(item):
                 final_list.pop(i)
     elif fol == False:
         for i, item in reversed(list(enumerate(folders))):
@@ -50,7 +50,7 @@ def get_folder():
 
     print("working on it")
 
-    dir = Path.sep
+    """dir = Path.sep
     def _get_items(path):
          return list_items(path, fil_fol="fol")
     def _go_to(path):
@@ -60,7 +60,7 @@ def get_folder():
     def pick():
         return
     print(t.make_table(_get_items(dir), title="folders: ", separator=":"))
-    pass
+    pass"""
 
 def create(path):
 
