@@ -1,9 +1,6 @@
 import os, shutil
 from tkinter import filedialog
-if __name__ == "__main__":
-    import Path
-else:
-    from . import Path
+from . import Path
 
 def read(path):
 

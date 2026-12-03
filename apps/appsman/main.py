@@ -19,7 +19,7 @@ help_list = {
     "search": "search apps",
     "exit": "exit appsman"
 }
-help_text = t.make_table(help_list, "available commands:", True)
+help_text = t.make_table(help_list, "available commands:", ":")
 
 def main():
     app_list()

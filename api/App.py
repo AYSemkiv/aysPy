@@ -1,1 +1,1 @@
-def 
+from . import Terminal as t, Path as p, File as fi, Folder as fol

@@ -80,8 +80,8 @@ def make_table(definitions, title=None, separator=""):
 
 def color(R="0", G="0", B="0"):
 
-    print(f"\033[38;2;{R};{G};{B}m")
+    print(f"\033[38;2;{R};{G};{B}m", end="")
 
 def clear_color():
 
-    print("\033[0m")
+    print("\033[0m", end="")

@@ -1,9 +1,7 @@
 import os, shutil
 from tkinter import filedialog
-if __name__ == "__main__":
-    import Path, Terminal as t
-else:
-    from . import Path, Terminal as t
+from . import Path, Terminal as t
+
 
 commands_folpicker_tmp = {
     "a_number": "select/deselect a file/folder",
