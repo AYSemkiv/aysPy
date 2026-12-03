@@ -1,5 +1,5 @@
 import os, importlib, sys, subprocess
-from api import Terminal as t, Path as p, Folder as fol, File as fi
+from api import Terminal as t, Path as p, Folder as fol, File as fi, App as a
 
 t.clear()
 sep = os.sep
@@ -127,6 +127,9 @@ def main():
     app_dir = p.join(f"apps", comd2)
 
     if fol.exists(app_dir):
+      entry_point = p.join(app_dir, "main.py")
+      print(entry_point)
+
       if fi.exists(p.join("apps", comd2, "main.py")):
         app = importlib.import_module(f"apps.{comd2}.main")
 
