@@ -123,15 +123,12 @@ def main():
   elif name.endswith(".app") and name != ".app":
     comd1 = name.rfind(".app")
     comd2 = name[:comd1]
-
     app_dir = p.join(f"apps", comd2)
+    entry_point = p.join(app_dir, "main.py")
 
     if fol.exists(app_dir):
-      entry_point = p.join(app_dir, "main.py")
-      print(entry_point)
-
-      if fi.exists(p.join("apps", comd2, "main.py")):
-        app = importlib.import_module(f"apps.{comd2}.main")
+      
+      app = importlib.import_module(f"apps.{comd2}.main")
 
       metadata_file = p.join(app_dir, "metadata")
       metadata = {}
