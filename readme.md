@@ -8,7 +8,6 @@ To install aysPy, use the following:
 ``` bash
 git clone https://github.com/AYSemkiv/aysPy.git
 cd aysPy
-python ays.py
 ```
 
 # How to contribute
