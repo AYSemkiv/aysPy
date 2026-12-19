@@ -1,15 +1,20 @@
 import os
+from datetime import datetime as _dates
+_month = _dates.now().month
+_secode = ""
 
-def clear():
-
-    if os.name == "nt":
-        os.system("cls")
-    else:
-        os.system("clear")
+if _month in [12,1,2]:
+    _secode = ";48;2;0;0;128"
+elif _month in [3,4,5]:
+    _secode = ";48;2;255;128;128"
+elif _month in [6,7,8]:
+    _secode = ";48;2;128;128;0"
+elif _month in [9,10,11]:
+    _secode = ";48;2;128;64;0"
 
 def color(R="0", G="0", B="0", force=False):
 
-    text = f"\033[38;2;{R};{G};{B}m"
+    text = f"\033[38;2;{R};{G};{B}{_secode}m"
     if force:
         return text
     else:
@@ -17,11 +22,19 @@ def color(R="0", G="0", B="0", force=False):
 
 def clear_color(force=False):
 
-    text = "\033[0m"
+    text = f"\033[0{_secode}m"
     if force:
         return text
     else:
         print(text, end="")
+
+def clear():
+
+    clear_color()
+    if os.name == "nt":
+        os.system("cls")
+    else:
+        os.system("clear")
 
 def write(text):
 
