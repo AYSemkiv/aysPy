@@ -1,3 +1,8 @@
+"""
+The purpose of the terminal sub-API is to let you more efficiently use the terminal. 
+To use the terminal sub-API, write api.Terminal. before the function name.
+"""
+
 import os
 from datetime import datetime as _dates
 _month = _dates.now().month
@@ -14,59 +19,97 @@ elif _month in [9,10,11]:
 
 def color(R="0", G="0", B="0", force=False):
 
+    """
+    **Prints** an ANSI sequence to color text. 
+    Put before text you want to color.
+    To mark the end of the color, use `clear_color()`
+    If you want it to **return** the sequence, add force=True.
+    """
+
     text = f"\033[38;2;{R};{G};{B}{_secode}m"
-    if force:
-        return text
-    else:
-        print(text, end="")
+    if force: return text
+    else: print(text, end="")
 
 def clear_color(force=False):
 
+    """
+    **Prints** the ANSI sequence to clear the color  
+    and to clear all formatting. Put this **after** your colored text.
+    If you want it to **return** the sequence, add force=True.
+    """
+    
     text = f"\033[0{_secode}m"
-    if force:
-        return text
-    else:
-        print(text, end="")
+    if force: return text
+    else: print(text, end="")
 
 def clear():
 
+    """Clear the terminal"""
+
     clear_color()
-    if os.name == "nt":
-        os.system("cls")
-    else:
-        os.system("clear")
-
-def write(text):
-
-    print(text)
+    if os.name == "nt": os.system("cls")
+    else: os.system("clear")
 
 def ask(text):
+
+    """
+    Ask something to the user.  
+    Adds a space after question, strips and lowers the text immediately.
+    """
 
     return input(f"{text} ").lower().strip()
 
 def confirm(text):
 
+    """
+    Confirm
+    Example: `Y/N: [your_text] `
+    User says yes -> it returns `True`.  
+    User says no, -> it returns `False`.  
+    User doesn't say it -> it returns `None`.
+    """
+
     text = ask(f"Y/N: {text}")
-    if text == "y":
-        return True
-    elif text == "n":
-        return False
-    else:
-        return None
+    if text == "y": return True
+    elif text == "n": return False
+    else: return None
 
 def error(text):
 
-    print(f"{color(R="128", force=True)}error: {text}{clear_color(force=True)}")
+    """
+    Prints:  
+    `warning: [text]`
+    Has a muted red color  
+    """
+
+    color(R="128"); print(f"error: {text}"); clear_color()
 
 def warning(text):
 
-    print(f"{color(R="128",G="128", force=True)}warning: {text}{clear_color(force=True)}")
+    """
+    Prints:  
+    `warning: [text]`
+    Has a muted yellow color  
+    """
+
+    color(R="128", G="128"); print(f"warning: {text}"); clear_color()
 
 def success(text):
 
-    print(f"{color(G="128", force=True)}success: {text}{clear_color(force=True)}")
+    """
+    Prints:  
+    `success: [text]`
+    Has a muted yellow color
+    """
+    color(G="128"); print(f"success: {text}"); clear_color()
 
 def split(text):
+
+    """
+    Splits inputted text by spaces, supports quotes.
+    There's an error -> it returns `None`
+    """
+
     args = []
     current = ""
     quoted = False
@@ -91,6 +134,17 @@ def split(text):
     return args
 
 def make_table(definitions, title=None, separator=""):
+
+    """
+    Generate a table, lets you choose a title and the words.
+    Lets you set `None` as values, or use a list to have `None` as all the values.
+    `definitions` example:
+    ``` python
+    definitions = {
+        "command_name": "command_definition"
+    }
+    ```
+    """
 
     if isinstance(definitions, list):
         definitions = dict.fromkeys(definitions, None)

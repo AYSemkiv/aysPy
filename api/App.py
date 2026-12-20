@@ -1,31 +1,44 @@
+"""
+The purpose of the app sub-API is to help other apps be aware of app-related stuff. 
+To use the app sub-API, write api.App. before the function name.
+"""
+
 from . import Terminal as t, Path as p, File as fi, Folder as fol
 
 sep = p.sep
 apps = []
+
 def app_list():
+
+    """Refresh the app list."""
+
     global apps
-    apps = fol.list_items(f"{sep}apps")
-    for i, item in enumerate(apps):
-        if fi.exists(item):
-            apps.pop(i)
+    apps = fol.list_items(f"{sep}apps", fil_fol="fol")
+
 app_list()
 
 def list_apps():
+
+    """Get the app list."""
+
     return apps
 
 def find_apps(keyword):
+
+    """Search the app list."""
+
     matches = []
     for i, item in enumerate(apps):
-        if keyword in item:
-            matches.append(item)
+        if keyword in item: matches.append(item)
     return matches
 
 def info(app_name):
+
+    """Get information about an app (if exists)."""
+
     app_location = p.join("apps", app_name)
     file_location = p.join(app_location, "about")
-    if fi.exists(file_location):
-        return fi.read(file_location)
-    elif not fol.exists(app_location):
-        t.error("app not found")
-    elif not fi.exists(file_location):
-        t.warning("app info not found")
+
+    if fi.exists(file_location): return fi.read(file_location)
+    elif not fol.exists(app_location): t.error("app not found")
+    elif not fi.exists(file_location): t.warning("app info not found")

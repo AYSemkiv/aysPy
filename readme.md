@@ -1,7 +1,7 @@
 # Where to read
 [![Ask DeepWiki](badge.svg)](https://deepwiki.com/AYSemkiv/aysPy)  
 For an up-to-date, comprehensive documentation that you can question, visit the link above.
-Or, simply open any folder for the specific documentation about that folder. I like to call that documentation "enhanced documentation".
+Or, simply open any file for documentation **inside** of it.
 
 # Installation
 To install aysPy, use the following:
