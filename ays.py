@@ -23,7 +23,6 @@ default_data = {
     "args": True,
     "file_fol": False,
     "work_fol": False,
-    "opener" : False
 }
 
 print("""aysPy
@@ -47,7 +46,7 @@ def assemble_data(metadata, tmp_list):
     default_data = {
         "args": tmp_list,
         "file_fol": file_fol,
-        "work_fol": work_fol
+        "work_fol": work_fol,
     }
 
     for key in default_data:
@@ -131,7 +130,7 @@ def main():
     elif name == "cts":
         t.clear()
 
-        # EASTER EGG
+        # EASTER EGG v
         
         times_said = 0
 

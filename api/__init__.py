@@ -27,7 +27,9 @@ from api import Terminal as t, Path as p
 3. Use the library functions (look inside files in API)
 
 Notes:
-The root folder displayed is \ (Windows), and / (UNIX).
+The root folder displayed is \\ (Windows), and / (UNIX).
 The underlying folder is the folder where ays.py is located.
 Use api.Path.sep to find out the OS separator.
 """
+
+from . import App, File, Folder, Path, Terminal
