@@ -45,7 +45,7 @@ def start(link, local=True, api=api_wrap, title="aysWindow",
     webview.create_window(title=title, url=link, js_api=api, 
                           width=width, height=height,
                           resizable=resizable, fullscreen=fullscreen,
-                          minimized=minimized, maximized=maximized,)
+                          minimized=minimized, maximized=maximized)
     webview.start()
 
 def test():
