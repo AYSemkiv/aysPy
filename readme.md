@@ -1,5 +1,5 @@
 # Where to read
-[![Ask DeepWiki](badge.svg)](https://deepwiki.com/AYSemkiv/aysPy)  
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/AYSemkiv/aysPy)  
 For an up-to-date, comprehensive documentation that you can question, visit the link above.
 Or, simply open any file for documentation **inside** of it.
 
@@ -7,8 +7,10 @@ Or, simply open any file for documentation **inside** of it.
 To install aysPy, use the following:
 ``` bash
 git clone https://github.com/AYSemkiv/aysPy.git
+pip install pywebview
 cd aysPy
 ```
+To run aysPy, run `ays.py`.
 
 # How to contribute
 Either make a pull request that explains what you changed, or make a new issue.

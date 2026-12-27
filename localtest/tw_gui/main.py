@@ -6,8 +6,7 @@ import api
 
 
 class api_wrap:
-    def pycode(code): 
-        return eval(code, {"api": api})
+    def pycode(code): return eval(code, {"api": api})
 
 # actual code
 

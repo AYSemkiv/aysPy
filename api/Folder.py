@@ -3,8 +3,13 @@ The purpose of the folder sub-API is to modify folders.
 To use the folder sub-API, write api.Folder. before the function name.
 """
 
-import os, shutil
+import os, sys, shutil
 from tkinter import filedialog
+
+sep = os.sep; up = os.path.dirname
+__package__ = "api"
+sys.path.insert(0, up(up(__file__)))
+
 from . import Path, File
 
 def list_items(path, fil_fol=None):

@@ -32,4 +32,4 @@ The underlying folder is the folder where ays.py is located.
 Use api.Path.sep to find out the OS separator.
 """
 
-from . import App, File, Folder, Path, Terminal
+from . import App, File, Folder, Path, Terminal, Misc

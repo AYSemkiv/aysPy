@@ -9,7 +9,7 @@ sep = os.sep
 def normalize(path):
 
     """Does basic normalization. 
-    If your OS separator is `\`, it converts `/` to `\` in paths. 
+    If your OS separator is `\\`, it converts `/` to `\\` in paths. 
     Exact same thing vice-versa."""
 
     if sep == "\\":
@@ -25,10 +25,8 @@ def up(path):
 
     idx = path.rfind(sep)
     path = path[:idx]
-    if path == sep:
-        path = sep
-    elif path == "":
-        path = sep
+    if path == sep: path = sep
+    elif path == "": path = sep
 
     return path
 

@@ -3,9 +3,14 @@ The purpose of the app sub-API is to help other apps be aware of app-related stu
 To use the app sub-API, write api.App. before the function name.
 """
 
+import sys, os
+
+sep = os.sep; up = os.path.dirname
+__package__ = "api"
+sys.path.insert(0, up(up(__file__)))
+
 from . import Terminal as t, Path as p, File as fi, Folder as fol
 
-sep = p.sep
 apps = []
 
 def app_list():

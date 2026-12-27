@@ -1,8 +1,7 @@
 import os, importlib, sys, subprocess
 from api import Terminal as t, Path as p, Folder as fol, File as fi, App as a
 
-t.clear()
-sep = os.sep
+t.clear(); sep = os.sep
 
 work_fol = sep
 file_fol = p.file_fol
@@ -75,13 +74,7 @@ def any_true(merged_data):
 
 def main():
 
-    # EASTER EGG v
-
-    global times_said
-
-    # EASTER EGG ^
-
-    global work_fol
+    global times_said; global work_fol
 
     comd = t.ask(f"{work_fol}>")
 
