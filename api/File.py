@@ -6,7 +6,7 @@ To use the file sub-API, write api.File. before the function name.
 import os, sys, shutil
 from tkinter import filedialog
 
-sep = os.sep; up = os.path.dirname
+up = os.path.dirname
 __package__ = "api"
 sys.path.insert(0, up(up(__file__)))
 
