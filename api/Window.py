@@ -7,7 +7,7 @@ and use the custom extension (under Window/tw_extension.js)
 to connect quickly to aysAPI and start making the GUI.
 Save often to prevent work loss using ^S.
 Once you're happy with your work, do File > Package Project
-and use this sub-API to run it in windows.
+and use this sub-API to run the html file in windows.
 """
 
 import webview, os, sys
@@ -16,13 +16,10 @@ up = os.path.dirname
 __package__ = "api"
 sys.path.insert(0, up(up(__file__)))
 
-import api
-p = api.Path
+import api as api
+p = api.Path; fi = api.File
 
-class api_wrap:
-    def pycode(code): return eval(code, {"api": api})
-
-def start(link, local=True, api=api_wrap, title="aysWindow", 
+def start(link, local=True, api=api, title="aysWindow", 
           width=800, height=600,
           resizable=True, fullscreen=False,
           minimized=False, maximized=False):
@@ -40,9 +37,20 @@ def start(link, local=True, api=api_wrap, title="aysWindow",
     `"pass"` is your line of Python code.
     """
 
+    class api_wrap:
+
+        def pycode(code): return eval(code, {"api": api})
+
+        def addons():
+
+            file = p.join("api", "Window", "tw_addons.json")
+
+            if fi.exists(file): return fi.read(file)
+            else: return "{\"_\":5}"
+    
     if local: link = p.convert(link)
 
-    webview.create_window(title=title, url=link, js_api=api, 
+    webview.create_window(title=title, url=link, js_api=api_wrap, 
                           width=width, height=height,
                           resizable=resizable, fullscreen=fullscreen,
                           minimized=minimized, maximized=maximized)
@@ -52,6 +60,7 @@ def test():
 
     """Open up a testing TurboWarp window"""
 
-    start("https://turbowarp.org", local=False, title="[TESTING] aysWindow", maximized=True)
+    link = "https://turbowarp.org/editor"
+    start("https://turbowarp.org/editor", local=False, title="[TESTING] aysWindow", maximized=True)
 
 if __name__ == "__main__": test()
