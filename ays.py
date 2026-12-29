@@ -87,9 +87,11 @@ def main():
 
     if name == "exit":
         t.clear()
+        print("\033[0m")
         sys.exit()
 
     elif name == "reload":
+        print("\033[0m")
         subprocess.Popen([sys.executable, p.convert("ays.py")]).wait()
         sys.exit()
 

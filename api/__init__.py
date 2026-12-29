@@ -30,6 +30,8 @@ Notes:
 The root folder displayed is \\ (Windows), and / (UNIX).
 The underlying folder is the folder where ays.py is located.
 Use api.Path.sep to find out the OS separator.
+If you happen to experience a Python error,
+it's likely your fault, not ours.
 """
 
 from . import App, File, Folder, Path, Terminal, Window

@@ -10,7 +10,8 @@ Once you're happy with your work, do File > Package Project
 and use this sub-API to run the html file in windows.
 """
 
-import webview, os, sys
+import webview, os, sys, functools, threading
+from http.server import HTTPServer, SimpleHTTPRequestHandler
 
 up = os.path.dirname
 __package__ = "api"
@@ -18,6 +19,7 @@ sys.path.insert(0, up(up(__file__)))
 
 import api as api
 p = api.Path; fi = api.File
+fol = api.Folder
 
 def start(link, local=True, api=api, title="aysWindow", 
           width=800, height=600,
@@ -39,16 +41,15 @@ def start(link, local=True, api=api, title="aysWindow",
 
     class api_wrap:
 
-        def pycode(code): return eval(code, {"api": api})
+        def pycode(code):
 
-        def addons():
-
-            file = p.join("api", "Window", "tw_addons.json")
-
-            if fi.exists(file): return fi.read(file)
-            else: return "{\"_\":5}"
+            code = f"api.{code}" 
+            return eval(code, {"api": api})
     
-    if local: link = p.convert(link)
+    if local:
+        if fol.exists(link): 
+            link = p.join(link, "index.html")
+        link = p.convert(link)
 
     webview.create_window(title=title, url=link, js_api=api_wrap, 
                           width=width, height=height,
@@ -56,11 +57,24 @@ def start(link, local=True, api=api, title="aysWindow",
                           minimized=minimized, maximized=maximized)
     webview.start()
 
-def test():
+def test(api=api):
 
     """Open up a testing TurboWarp window"""
 
-    link = "https://turbowarp.org/editor"
-    start("https://turbowarp.org/editor", local=False, title="[TESTING] aysWindow", maximized=True)
+    file_path = p.convert(p.join("api", "Window"))
+
+    handler = functools.partial(
+        SimpleHTTPRequestHandler, directory=file_path
+    )
+    server = HTTPServer(("", 8000), handler)
+    threading.Thread(
+        target=server.serve_forever,
+        daemon=True
+    ).start()
+
+    threading.Timer(15.0, server.shutdown).start()
+
+    link = f"https://turbowarp.org/editor?extension=http://localhost:8000/tw_extension.js"
+    start(link=link, local=False, api=api, title="[TESTING] aysWindow", maximized=True)
 
 if __name__ == "__main__": test()
