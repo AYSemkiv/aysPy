@@ -1,20 +1,28 @@
-import sys
-sys.path.append("../..")
-from api import Terminal as t, Path as p, File as fi, Folder as fol, App as a
-sep = p.sep
+def preload(dictionary):
 
-apps = a.list_apps()
+    global t, p, fi, fol, a, sep, apps, help_text
 
-help_list = {
-    "help": "the command you're in",
-    "info": "list the documentation of an app",
-    "ls": "list all of the apps in aysPy",
-    "search": "search apps",
-    "exit": "exit appsman"
-}
-help_text = t.make_table(help_list, "available commands:", ":")
+    import sys
+    sys.path.append(dictionary["api_path"])
+    from api import Terminal as t, Path as p, File as fi, Folder as fol, App as a
+    sep = p.sep
 
-def main():
+
+    apps = a.list_apps()
+
+    help_list = {
+        "help": "the command you're in",
+        "info": "list the documentation of an app",
+        "ls": "list all of the apps in aysPy",
+        "search": "search apps",
+        "exit": "exit appsman"
+    }
+    help_text = t.make_table(help_list, "available commands:", ":")
+
+def main(dictionary):
+
+    preload(dictionary)
+
     print('type "help" for available commands.')
     while True:
         status = loop()

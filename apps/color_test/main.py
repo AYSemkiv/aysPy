@@ -1,8 +1,15 @@
-import sys
-sys.path.append("../..")
-from api import Terminal as t
+def preload(dictionary):
 
-def main():
+    global t
+
+    import sys
+    sys.path.append(dictionary["api_path"])
+    from api import Terminal as t
+
+def main(dictionary):
+
+    preload(dictionary)
+
     t.color(R="255")
     print("This text is red!")
     t.color(G="255")
@@ -12,10 +19,14 @@ def main():
     t.color(R="255",G="255")
     print("This text is yellow!")
 
-
-if __name__ == "__main__":
+def dev_mode():
     
+    import json
+
     print("DEVELOPER MODE ACTIVE")
     print("color_test")
-    main()
+    dictionary = json.loads(input("enter a dictionary: "))
+    main(dictionary)
     t.clear_color()
+
+if __name__ == "__main__": dev_mode()

@@ -1,8 +1,15 @@
-import json
-def main(dictionary):
+def preload(dictionary):
+
+    global json, fi, fol, t, p
+
+    import json
     import sys
-    sys.path.append("../..")
+    sys.path.append(dictionary["api_path"])
     from api import File as fi, Folder as fol, Terminal as t, Path as p
+
+def main(dictionary):
+
+    preload(dictionary)
 
     work_fol = dictionary["work_fol"]
     app_fil = dictionary["args"]
@@ -22,9 +29,12 @@ def main(dictionary):
 def usage():
     print("usage: open.app [file_name]. note: the working folder matters, it's going to be inserted.")
 
-if __name__ == "__main__":
+def dev_mode():
+    
     print("DEVELOPER MODE ACTIVE")
     print("open")
     usage()
     dictionary = json.loads(input("enter a dictionary: "))
     main(dictionary)
+
+if __name__ == "__main__": dev_mode()

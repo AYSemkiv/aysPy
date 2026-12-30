@@ -1,13 +1,25 @@
-import sys
-sys.path.append("../..")
-from api import Window as w, Path as p
+def preload(dictionary):
 
-def main():
+    global w, p
+
+    import sys
+    sys.path.append(dictionary["api_path"])
+    from api import Window as w, Path as p
+
+def main(dictionary):
+
+    preload(dictionary)
 
     path = p.join("apps", "tw_gui")
     w.start(link=path)
 
-if __name__ == "__main__":
+def dev_mode():
+    
+    import json
+
     print("DEVELOPER MODE ACTIVE")
     print("tw_gui")
-    main()
+    dictionary = json.loads(input("enter a dictionary: "))
+    main(dictionary)
+
+if __name__ == "__main__": dev_mode()

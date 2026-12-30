@@ -22,6 +22,7 @@ default_data = {
     "args": True,
     "file_fol": False,
     "work_fol": False,
+    "api_path": True
 }
 
 print("""aysPy
@@ -32,11 +33,12 @@ press enter after every command you type""")
 times_said = 0
 
 def merge(default_data, metadata):
+        
         merged = default_data.copy()
         merged.update(metadata)
         return merged        
 
-def assemble_data(metadata, tmp_list):
+def assemble_data(metadata, tmp_list, api_path):
 
     global file_fol
     global work_fol
@@ -46,6 +48,7 @@ def assemble_data(metadata, tmp_list):
         "args": tmp_list,
         "file_fol": file_fol,
         "work_fol": work_fol,
+        "api_path": api_path
     }
 
     for key in default_data:
@@ -148,8 +151,9 @@ def main():
                     if not tmp == "": metadata = parse_data(tmp)
 
             tmp_list = com_list[1:]
+            api_path = p.convert("api")
             merged_data = merge(default_data, metadata)
-            assembled_data = assemble_data(merged_data, tmp_list)
+            assembled_data = assemble_data(merged_data, tmp_list, api_path)
 
             if merged_data["args"] and len(tmp_list) == 0:
                 app.usage()
