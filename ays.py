@@ -7,18 +7,18 @@ work_fol = sep
 file_fol = p.file_fol
 
 commands = {
-    "help": "the command you're in",
-    "cf": "change the folder you're in",
-    "cf ..": "go a folder up",
+    "help": "show this table",
+    "cf <folder>": "change the folder you're in",
+    "cf ..": "go up one folder",
     "ls": "list the folder contents",
     "reload": "reload aysPy",
     "exit": "exit aysPy",
-    "cts": "clear the screen",
-    "app_name.app": "open an app"
+    "'cts' OR 'clear'": "<C>lear <T>he <S>creen",
+    "<name>.app": "open an app."
 }
 if fol.exists(p.join("apps", "appsman")):
 
-    commands["example of an app"] = "appsman.app"
+    commands["<name>.app"] = "open an app. e.g. 'appsman.app'"
 
 help_list = t.make_table(commands, "commands:", ":")
 
@@ -120,20 +120,15 @@ def main():
                 work_fol = new_dir
 
     elif name == "ls":
-        tmp = fol.list_items(work_fol)
-        print("[FOL] means folder, [FIL] means file \n")
-        for i, item in enumerate(tmp):
-            temp = p.join(work_fol, item)
-            if fi.exists(temp):
-                tmp[i] = f"[FIL] {item}"
-            elif fol.exists(temp):
-                tmp[i] = f"[FOL] {item}"
-            else:
-                tmp[i] = f"[???] {item}"
+        folders = fol.list_items(work_fol, fil_fol="fol")
+        files = fol.list_items(work_fol, fil_fol="fil")
 
-        print("\n".join(tmp))
+        folders_table = t.make_table(definitions=folders, title="Folders:")
+        files_table = t.make_table(definitions=files, title="Files:")
 
-    elif name == "cts":
+        print(folders_table); print(files_table)
+
+    elif name == "cts" or name == "clear":
         t.clear()
 
         # EASTER EGG v
