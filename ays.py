@@ -201,6 +201,10 @@ def main():
         table = t.make_table(definitions=definitions, title="An evolution of aysPy:", separator=";")
         print(table)
 
+    elif name == "are you alive?":
+
+        print("Mostly. Just not on Scratch. \nIt SUCKS. \n")
+
     else:
         if not com_list == [None]:
             print("unknown command.")
