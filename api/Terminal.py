@@ -7,15 +7,24 @@ import os
 from datetime import datetime as _dates
 _month = _dates.now().month
 _secode = ""
+_emoji = ""
+
+# it's a fun little easter egg
 
 if _month in [12,1,2]:
-    _secode = ";48;2;0;0;128"
+    _secode = ";38;2;0;128;255"
+    _emoji = "❄️  ❄️  ❄️"
 elif _month in [3,4,5]:
-    _secode = ";48;2;255;128;128"
+    _secode = ";38;2;255;128;128"
+    _emoji = "🌸  🌸  🌸"
 elif _month in [6,7,8]:
-    _secode = ";48;2;128;128;0"
+    _secode = ";38;2;128;128;0"
+    _emoji = "☀️  ☀️  ☀️"
 elif _month in [9,10,11]:
-    _secode = ";48;2;128;64;0"
+    _secode = ";38;2;128;64;0"
+    _emoji = "🍂  🍂  🍂"
+
+def season_emojis(): print(_emoji)
 
 def color(R="0", G="0", B="0", force=False):
 
@@ -26,7 +35,7 @@ def color(R="0", G="0", B="0", force=False):
     If you want it to **return** the sequence, add force=True.
     """
 
-    text = f"\033[38;2;{R};{G};{B}{_secode}m"
+    text = f"\033[38;2;{R};{G};{B}m"
     if force: return text
     else: print(text, end="")
 

@@ -3,7 +3,7 @@ The purpose of the path sub-API is to alter paths.
 To use the path sub-API, write api.Path. before the function name.
 """
 
-import os
+import os, re
 sep = os.sep
 
 def normalize(path):
@@ -13,9 +13,12 @@ def normalize(path):
     Exact same thing vice-versa."""
 
     if sep == "\\":
-        return path.replace("/", "\\")
+        path = path.replace("/", "\\")
     else:
-        return path.replace("\\", "/")
+        path = path.replace("\\", "/")
+
+    tmp_sep = re.escape(sep)
+    return re.sub(f"{tmp_sep}+", tmp_sep, path)
 
 def up(path):
 
@@ -28,7 +31,7 @@ def up(path):
     if path == sep: path = sep
     elif path == "": path = sep
 
-    return path
+    return normalize(path)
 
 file_fol = up(up(__file__))
 
@@ -44,7 +47,7 @@ def join(*items):
         if not ".." in item:
             path = f"{path}{sep}{item}"
 
-    return path
+    return normalize(path)
 
 def name(path):
 
@@ -52,7 +55,7 @@ def name(path):
 
     normalize(path)
     idx = path.rfind(sep)
-    return path[idx + 1:]
+    return normalize(path[idx + 1:])
 
 def convert(path, os_py="os"):
 
@@ -61,6 +64,6 @@ def convert(path, os_py="os"):
 
     path = normalize(path)
     if os_py == "os":
-        return f"{file_fol}{sep}{path}"
+        return normalize(f"{file_fol}{sep}{path}")
     elif os_py == "py":
-        return path.removeprefix(file_fol)
+        return normalize(path.removeprefix(file_fol))

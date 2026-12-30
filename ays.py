@@ -25,6 +25,8 @@ default_data = {
     "api_path": True
 }
 
+t.season_emojis()
+
 print("""aysPy
 type 'help' for available commands.
 press enter after every command you type""")
