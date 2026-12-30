@@ -63,7 +63,10 @@ def loop():
         if len(comds) == 1:
             print("usage: info [app_name]")
         else:
-            a.info(comds[1])
+            app_info = a.info(comds[1])
+            if app_info == "no_app": t.error("app not found")
+            elif app_info == "no_app_info": t.warning("app info not found")
+            else: print(app_info)
 
     else:
         t.error("command not found")

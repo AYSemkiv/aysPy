@@ -39,11 +39,15 @@ def find_apps(keyword):
 
 def info(app_name):
 
-    """Get information about an app (if exists)."""
+    """
+    Get information about an app (if exists).
+    If can't find the **app**, returns `no_app`.
+    If can't find the **app info*, returns `no_app_info`.
+    """
 
     app_location = p.join("apps", app_name)
     file_location = p.join(app_location, "about")
 
     if fi.exists(file_location): return fi.read(file_location)
-    elif not fol.exists(app_location): t.error("app not found")
-    elif not fi.exists(file_location): t.warning("app info not found")
+    elif not fol.exists(app_location): return "no_app"
+    elif not fi.exists(file_location): return "no_app_info"
