@@ -25,18 +25,18 @@ def list_items(path, fil_fol=None):
     else:
         fil_fol = fil_fol.lower().strip()
 
-        if fil_fol == "fil": fol = True
-        elif fil_fol == "fol": fol = False
+        if fil_fol == "fil": fol = False
+        elif fil_fol == "fol": fol = True
         elif fil_fol == None: fol = None
 
     final_list = folders.copy()
 
     if fol == True:
         for i, item in reversed(list(enumerate(folders))):
-            if File.exists(item): final_list.pop(i)
+            if File.exists(Path.join(path, item)): final_list.pop(i)
     elif fol == False:
         for i, item in reversed(list(enumerate(folders))):
-            if exists(item): final_list.pop(i)
+            if exists(Path.join(path, item)): final_list.pop(i)
 
     return final_list
 
