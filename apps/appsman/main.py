@@ -24,9 +24,9 @@ def main(dictionary):
     preload(dictionary)
 
     print("""appsman
-    a simple app to work with apps
-    type 'help' for available commands.
-    type 'exit' to leave appsman.""")
+a simple app to work with apps
+type 'help' for available commands.
+type 'exit' to leave appsman.""")
     
     while True:
         status = loop()

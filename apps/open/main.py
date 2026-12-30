@@ -8,7 +8,7 @@ def preload(dictionary):
     from api import File as fi, Folder as fol, Terminal as t, Path as p
 
     print("""open
-    open files""")
+open files""")
 
 def main(dictionary):
 

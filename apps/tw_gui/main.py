@@ -7,8 +7,8 @@ def preload(dictionary):
     from api import Window as w, Path as p
 
     print("""tw_gui
-    opens a simple window
-    to test whether aysWindow works""")
+opens a simple window
+to test whether aysWindow works""")
 
 def main(dictionary):
 

@@ -7,8 +7,8 @@ def preload(dictionary):
     from api import Terminal as t
 
     print("""color test
-    an app to test whether your terminal
-    supports colors""")
+an app to test whether your terminal
+supports custom colors""")
 
 def main(dictionary):
 
