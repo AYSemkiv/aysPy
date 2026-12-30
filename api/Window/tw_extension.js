@@ -19,7 +19,7 @@
                         arguments: {
                             PYCODE: {
                                 type: Scratch.ArgumentType.STRING,
-                                defaultValue: 'api.Folder.list_items("/")'
+                                defaultValue: 'Folder.list_items("/")'
                             }
                         }
                     }
