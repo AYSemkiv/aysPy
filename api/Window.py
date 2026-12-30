@@ -22,22 +22,32 @@ import api as api
 p = api.Path; fi = api.File
 fol = api.Folder
 
+def available():
+
+    """Check whether aysWindow can be used"""
+
+    try:
+        window = webview.create_window('Test', html='<tag></tag>', hidden=True)
+        webview.start(lambda: window.destroy())
+        return True
+    except Exception: return False
+
 def start(link, local=True, api=api, title="aysWindow", 
           width=800, height=600,
           resizable=True, fullscreen=False,
           minimized=False, maximized=False):
 
     """
-    Start a window.
-    `link` lets you open a URL or local path.
-    If you open a local path, `local` should be `True`.
-    If you open a URL, `local` should be `False`.
-    By default, aysAPI is the API.
+    Start a window.  
+    `link` lets you open a URL or local path.  
+    If you open a local path, `local` should be `True`.  
+    If you open a URL, `local` should be `False`.  
+    By default, aysAPI is the API.  
     To use the API, use this in your JavaScript:
     ``` javascript
     pywebview.api.pycode("pass")
     ```
-    `"pass"` is your line of Python code.
+    `"pass"` is your line of Python code.  
     """
 
     class api_wrap:
@@ -48,15 +58,16 @@ def start(link, local=True, api=api, title="aysWindow",
             return eval(code, {"api": api})
     
     if local:
-        if fol.exists(link): 
-            link = p.join(link, "index.html")
+        if fol.exists(link): link = p.join(link, "index.html")
         link = p.convert(link)
 
-    webview.create_window(title=title, url=link, js_api=api_wrap, 
-                          width=width, height=height,
-                          resizable=resizable, fullscreen=fullscreen,
-                          minimized=minimized, maximized=maximized)
-    webview.start()
+    if available():
+        webview.create_window(title=title, url=link, js_api=api_wrap, 
+                            width=width, height=height,
+                            resizable=resizable, fullscreen=fullscreen,
+                            minimized=minimized, maximized=maximized)
+        webview.start()
+    else: return "window_unavailable"
 
 def test(api=api):
 
@@ -77,15 +88,5 @@ def test(api=api):
 
     link = f"https://turbowarp.org/editor?extension=http://localhost:8000/tw_extension.js"
     start(link=link, local=False, api=api, title="[TESTING] aysWindow", maximized=True)
-
-def available():
-
-    """Check whether aysWindow can be used"""
-
-    try:
-        window = webview.create_window('Test', html='<!DOCTYPE html>', hidden=True)
-        webview.start(lambda: window.destroy())
-        return True
-    except Exception: return False
 
 if __name__ == "__main__": test()
