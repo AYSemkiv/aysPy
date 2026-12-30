@@ -1,13 +1,14 @@
 """
-The purpose of the window sub-API is to let you open and develop GUIs. 
-To use the window sub-API, write api.Window. before the function name.
-Using TurboWarp for GUIs is most recommended.
-Use test() to spin up a disposable window to run TurboWarp code, 
-and use the automatically preloaded extension (Window/tw_extension.js)
-to connect quickly to aysAPI and start making the GUI.
-Save often to prevent work loss using ^S.
-Once you're happy with your work, do File > Package Project
-and use this sub-API to run the HTML file in windows.
+The purpose of the window sub-API is to let you open and develop GUIs.  
+To use the window sub-API, write api.Window. before the function name.  
+Using TurboWarp for GUIs is most recommended.  
+Use test() to spin up a disposable window to run TurboWarp code,  
+and use the automatically preloaded extension (Window/tw_extension.js)  
+to connect quickly to aysAPI and start making the GUI.  
+Save often to prevent work loss using ^S.  
+Once you're happy with your work, do File > Package Project  
+and use this sub-API to run the HTML file in windows.  
+This sub-API is built on top of Pywebview.  
 """
 
 import webview, os, sys, functools, threading
