@@ -16,6 +16,10 @@ commands = {
     "cts": "clear the screen",
     "app_name.app": "open an app"
 }
+if fol.exists(p.join("apps", "appsman")):
+
+    commands["example of an app"] = "appsman.app"
+
 help_list = t.make_table(commands, "commands:", ":")
 
 default_data = {
