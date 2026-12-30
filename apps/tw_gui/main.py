@@ -1,10 +1,10 @@
 def preload(dictionary):
 
-    global w, p
+    global w, p, t
 
     import sys
     sys.path.append(dictionary["api_path"])
-    from api import Window as w, Path as p
+    from api import Window as w, Path as p, Terminal as t
 
     print("""tw_gui
 opens a simple window
@@ -14,8 +14,10 @@ def main(dictionary):
 
     preload(dictionary)
 
-    path = p.join("apps", "tw_gui")
-    w.start(link=path)
+    if w.available():
+        path = p.join("apps", "tw_gui")
+        w.start(link=path)
+    else: t.error("aysWindow is not available")
 
 def dev_mode():
     

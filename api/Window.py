@@ -77,4 +77,14 @@ def test(api=api):
     link = f"https://turbowarp.org/editor?extension=http://localhost:8000/tw_extension.js"
     start(link=link, local=False, api=api, title="[TESTING] aysWindow", maximized=True)
 
+def available():
+
+    """Check whether aysWindow can be used"""
+
+    try:
+        window = webview.create_window('Test', html='<!DOCTYPE html>', hidden=True)
+        webview.start(lambda: window.destroy())
+        return True
+    except Exception: return False
+
 if __name__ == "__main__": test()
