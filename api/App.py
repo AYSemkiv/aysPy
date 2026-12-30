@@ -46,7 +46,7 @@ def info(app_name):
     """
 
     app_location = p.join("apps", app_name)
-    file_location = p.join(app_location, "about")
+    file_location = p.join(app_location, "about.md")
 
     if fi.exists(file_location): return fi.read(file_location)
     elif not fol.exists(app_location): return "no_app"
