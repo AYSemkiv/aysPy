@@ -1,16 +1,16 @@
 (function (Scratch) {
     'use strict';
 
-    class PythonExtension {
+    class aysWindow {
         getInfo() {
             return {
-                id: 'pywebview',
+                id: 'window',
                 name: 'Python',
                 blocks: [
                     {
-                        opcode: 'isPywebviewAvailable',
+                        opcode: 'isWindowAvailable',
                         blockType: Scratch.BlockType.BOOLEAN,
-                        text: 'pywebview available?'
+                        text: 'aysWindow available?'
                     },
                     {
                         opcode: 'runPython',
@@ -27,7 +27,7 @@
             };
         }
 
-        isPywebviewAvailable() {
+        isWindowAvailable() {
             return !!(window.pywebview && window.pywebview.api);
         }
 
@@ -52,5 +52,5 @@
         }
     }
 
-    Scratch.extensions.register(new PythonExtension());
+    Scratch.extensions.register(new aysWindow());
 })(Scratch);
