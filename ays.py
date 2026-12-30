@@ -1,4 +1,4 @@
-import os, importlib, sys, subprocess
+import os, importlib, sys, subprocess, time
 from api import Terminal as t, Path as p, Folder as fol, File as fi, App as a
 
 t.clear(); sep = os.sep
@@ -31,9 +31,8 @@ default_data = {
 
 t.season_emojis()
 
-print("""aysPy
-the next-generation CLI that tries to
-be more user-friendly than other CLIs.
+print("""aysPy27 January
+https://github.com/AYSemkiv/aysPy
 type 'help' for available commands.
 type 'exit' to exit""")
 
@@ -98,11 +97,11 @@ def main():
 
     if name == "exit":
         t.clear()
-        print("\033[0m")
+        print("\033[0m", end="")
         sys.exit()
 
     elif name == "reload":
-        print("\033[0m")
+        print("\033[0m", end="")
         subprocess.Popen([sys.executable, p.convert("ays.py")]).wait()
         sys.exit()
 
@@ -189,6 +188,18 @@ def main():
             times_said = 0
         else:
             print("whatever you do, at the crossroads, don't turn left.")
+
+    elif name == "python os":
+
+        definitions = {
+
+            "Python OS": "The first name of aysPy", 
+            "Basic Shell": "A changed name after several days", 
+            "aysPy": "the current name"
+        }
+
+        table = t.make_table(definitions=definitions, title="An evolution of aysPy:", separator=";")
+        print(table)
 
     else:
         if not com_list == [None]:
