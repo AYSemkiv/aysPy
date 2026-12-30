@@ -24,7 +24,7 @@ elif _month in [9,10,11]:
     _secode = ";38;2;128;64;0"
     _emoji = "🍂  🍂  🍂"
 
-def season_emojis(): print(_emoji)
+def season_emojis(): print(f"{_emoji} season!")
 
 def color(R="0", G="0", B="0", force=False):
 

@@ -32,8 +32,10 @@ default_data = {
 t.season_emojis()
 
 print("""aysPy
+the next-generation CLI that tries to
+be more user-friendly than other CLIs.
 type 'help' for available commands.
-press enter after every command you type""")
+type 'exit' to exit""")
 
 # EASTER EGG
 times_said = 0
