@@ -11,10 +11,10 @@ def preload(dictionary):
     apps = a.list_apps()
 
     help_list = {
-        "help": "the command you're in",
-        "info": "list the documentation of an app",
-        "ls": "list all of the apps in aysPy",
-        "search": "search apps",
+        "help": "shows this list",
+        "info <app>": "show app information",
+        "ls": "list all apps",
+        "search <app>": "search apps",
         "exit": "exit appsman"
     }
     help_text = t.make_table(help_list, "available commands:", ":")
@@ -23,7 +23,11 @@ def main(dictionary):
 
     preload(dictionary)
 
-    print('type "help" for available commands.')
+    print("""appsman
+    a simple app to work with apps
+    type 'help' for available commands.
+    type 'exit' to leave appsman.""")
+    
     while True:
         status = loop()
         if status == "exit":
@@ -52,7 +56,7 @@ def loop():
     elif comd_name == "search":
 
         if len(comds) == 1:
-            print("usage: search [app_name]")
+            print("usage: search <app>")
         else:
             matches = a.find_apps(comds[1])
             table = t.make_table(matches, "found matches:")
@@ -61,7 +65,7 @@ def loop():
     elif comd_name == "info":
 
         if len(comds) == 1:
-            print("usage: info [app_name]")
+            print("usage: info <app>")
         else:
             app_info = a.info(comds[1])
             if app_info == "no_app": t.error("app not found")

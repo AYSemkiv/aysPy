@@ -6,6 +6,10 @@ def preload(dictionary):
     sys.path.append(dictionary["api_path"])
     from api import Terminal as t
 
+    print("""color test
+    an app to test whether your terminal
+    supports colors""")
+
 def main(dictionary):
 
     preload(dictionary)

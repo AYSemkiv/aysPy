@@ -59,20 +59,23 @@ def clear():
     if os.name == "nt": os.system("cls")
     else: os.system("clear")
 
-def ask(text):
+def ask(text, lower=True):
 
     """
     Ask something to the user.  
-    Adds a space after question, strips and lowers the text immediately.
+    Adds a space after question, strips and lowers the text immediately optionally.
+    `lower` lets you choose whether to lower all text immediately.
     """
-
-    return input(f"{text} ").lower().strip()
+    
+    text = input(f"{text} ").strip()
+    if lower: return text.lower()
+    else: return text
 
 def confirm(text):
 
     """
-    Confirm
-    Example: `Y/N: [your_text] `
+    Confirm.
+    Example: `Y/N: <text> `
     User says yes -> it returns `True`.  
     User says no, -> it returns `False`.  
     User doesn't say it -> it returns `None`.
@@ -87,7 +90,7 @@ def error(text):
 
     """
     Prints:  
-    `warning: [text]`
+    `warning: <text>`
     Has a muted red color  
     """
 
@@ -97,7 +100,7 @@ def warning(text):
 
     """
     Prints:  
-    `warning: [text]`
+    `warning: <text>`
     Has a muted yellow color  
     """
 
@@ -107,8 +110,8 @@ def success(text):
 
     """
     Prints:  
-    `success: [text]`
-    Has a muted yellow color
+    `success: <text>`
+    Has a muted green color
     """
     color(G="128"); print(f"success: {text}"); clear_color()
 

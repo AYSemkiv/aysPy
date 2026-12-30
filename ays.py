@@ -87,13 +87,13 @@ def main():
 
     global times_said; global work_fol
 
-    comd = t.ask(f"{work_fol}>")
+    comd = t.ask(f"{work_fol}>", lower=False)
 
     com_list = t.split(comd)
     
     if com_list == []:
         com_list = [""]
-    name = com_list[0]
+    name = com_list[0].lower()
     print("")
 
     if name == "exit":

@@ -7,6 +7,9 @@ def preload(dictionary):
     sys.path.append(dictionary["api_path"])
     from api import File as fi, Folder as fol, Terminal as t, Path as p
 
+    print("""open
+    open files""")
+
 def main(dictionary):
 
     preload(dictionary)
@@ -27,7 +30,7 @@ def main(dictionary):
     print(fi.read(directory))
 
 def usage():
-    print("usage: open.app [file_name]. note: the working folder matters, it's going to be inserted.")
+    print("usage: open.app <file_name>. depends on your working file in the OS.")
 
 def dev_mode():
     
