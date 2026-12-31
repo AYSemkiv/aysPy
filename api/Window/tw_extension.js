@@ -22,6 +22,17 @@
                                 defaultValue: 'Folder.list_items("/")'
                             }
                         }
+                    },
+                    {
+                        opcode: 'runPythonCommand',
+                        blockType: Scratch.BlockType.COMMAND,
+                        text: 'run Python [PYCODE]',
+                        arguments: {
+                            PYCODE: {
+                                type: Scratch.ArgumentType.STRING,
+                                defaultValue: 'Folder.list_items("/")'
+                            }
+                        }
                     }
                 ]
             };
@@ -31,10 +42,10 @@
             return !!(window.pywebview && window.pywebview.api);
         }
 
-        async runPython(args) {
+        async executePython(code) {
             try {
                 const result = await window.pywebview.api.pycode(
-                    String(args.PYCODE)
+                    String(code)
                 );
 
                 if (result === undefined || result === null) {
@@ -49,6 +60,14 @@
             } catch (error) {
                 return String(error);
             }
+        }
+
+        async runPython(args) {
+            return await this.executePython(args.PYCODE);
+        }
+
+        async runPythonCommand(args) {
+            await this.executePython(args.PYCODE);
         }
     }
 

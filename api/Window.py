@@ -11,7 +11,7 @@ and use this sub-API to run the HTML file in windows.
 This sub-API is built on top of Pywebview.  
 """
 
-import webview, os, sys, functools, threading
+import webview, os, sys, functools, threading, time
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
 up = os.path.dirname
@@ -26,15 +26,13 @@ def available():
 
     """Check whether aysWindow can be used"""
 
+    def _close(window):
+        time.sleep(1)
+        window.destroy()
+
     try:
         window = webview.create_window('Test', html='<tag></tag>', hidden=True)
-        threading.Thread(
-            target=window.start,
-            daemon=True
-        ).start()
-
-        threading.Timer(0.01, window.destroy).start()
-
+        webview.start(_close, window)
         return True
     except Exception: return False
 
@@ -95,4 +93,4 @@ def test(api=api):
     link = f"https://turbowarp.org/editor?extension=http://localhost:8000/tw_extension.js"
     start(link=link, local=False, api=api, title="[TESTING] aysWindow", maximized=True)
 
-if __name__ == "__main__": available()
+if __name__ == "__main__": print(available())
