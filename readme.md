@@ -1,3 +1,7 @@
+<img src="banner.png" alt="aysPy27 January Banner; it shows a snake and a cat (representing Python and Scratch/TurboWarp), alongside 4 windows representing the different seasons" width="820>
+
+The CLI that tries to be more user-friendly than others.
+
 # Where to read
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/AYSemkiv/aysPy)  
 For an up-to-date, comprehensive documentation that you can question, visit the link above.
