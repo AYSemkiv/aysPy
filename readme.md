@@ -1,4 +1,4 @@
-<img src="banner.png" alt="aysPy27 January Banner; it shows a snake and a cat (representing Python and Scratch/TurboWarp), alongside 4 windows representing the different seasons" width="820>
+<img src="banner.png" alt="aysPy27 January Banner; it shows a snake and a cat (representing Python and Scratch/TurboWarp), alongside 4 windows representing the different seasons" width="820">
 
 The CLI that tries to be more user-friendly than others.
 
